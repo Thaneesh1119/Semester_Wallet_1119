@@ -1,0 +1,420 @@
+/* ============================================================
+   SEMESTER WALLET 2.0 — OWNER CONSOLE STYLES (css/owner.css)
+   Restrained, clean, professional admin portal.
+   Preserves exact brand palette (#790B13, #FFF0DC, #45060D, #A61020, #E8D5B7).
+   No excessive animations or decorative clutter.
+   ============================================================ */
+
+.owner-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #FAF2E6;
+  color: #3A050B;
+}
+
+/* ---- Owner Sidebar ---- */
+.owner-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 266px;
+  background: #3B040A;
+  color: #FFF0DC;
+  border-right: 1px solid rgba(232, 213, 183, 0.24);
+  display: flex;
+  flex-direction: column;
+  z-index: 95;
+  transition: transform 0.22s ease;
+}
+
+.owner-sidebar-brand {
+  height: 66px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(232, 213, 183, 0.2);
+  flex-shrink: 0;
+}
+
+.owner-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 213, 183, 0.28) transparent;
+}
+
+.owner-sidebar-nav::-webkit-scrollbar { width: 5px; }
+.owner-sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.owner-sidebar-nav::-webkit-scrollbar-thumb { background: rgba(232, 213, 183, 0.28); border-radius: 99px; }
+
+.owner-nav-group {
+  margin-bottom: 6px;
+}
+
+.owner-group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 213, 183, 0.65);
+  border-radius: 6px;
+}
+.owner-group-toggle:hover {
+  color: #FFF0DC;
+  background: rgba(255, 240, 220, 0.06);
+}
+
+.owner-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.owner-group.collapsed .owner-group-items {
+  display: none;
+}
+
+.owner-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8.5px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 240, 220, 0.84);
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.owner-nav-item:hover {
+  background: rgba(255, 240, 220, 0.1);
+  color: #FFF0DC;
+}
+
+.owner-nav-item.active {
+  background: #FFF0DC;
+  color: #790B13;
+  font-weight: 700;
+}
+
+.owner-sidebar-footer {
+  padding: 10px;
+  border-top: 1px solid rgba(232, 213, 183, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ---- Owner Main Area ---- */
+.owner-main {
+  flex: 1;
+  margin-left: 266px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.owner-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  min-height: 66px;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(121, 11, 19, 0.16);
+  padding: 10px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.owner-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.owner-topbar-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #45060D;
+}
+
+.owner-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Mode Status Badges */
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mode-pill-view {
+  background: rgba(121, 11, 19, 0.1);
+  color: #790B13;
+  border: 1px solid rgba(121, 11, 19, 0.24);
+}
+
+.mode-pill-edit {
+  background: #A61020;
+  color: #FFF0DC;
+  border: 1px solid #790B13;
+}
+
+.mode-pill-preview {
+  background: rgba(168, 106, 30, 0.16);
+  color: #7A4B10;
+  border: 1px solid rgba(168, 106, 30, 0.38);
+}
+
+.mode-pill-test {
+  background: #45060D;
+  color: #E8D5B7;
+  border: 1px solid #E8D5B7;
+}
+
+/* Subtle Edit Mode & Draft Strips */
+.owner-edit-banner {
+  background: #790B13;
+  color: #FFF0DC;
+  padding: 9px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #E8D5B7;
+}
+
+.owner-preview-banner {
+  background: #F4E4CC;
+  color: #45060D;
+  padding: 7px 26px;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(121, 11, 19, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.owner-content {
+  padding: 24px 26px 48px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Health Status Indicators */
+.health-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.health-green  { background: #2E7D4F; }
+.health-orange { background: #C27B1E; }
+.health-red    { background: #A61020; }
+.health-grey   { background: #8E8384; }
+
+.health-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.health-badge.green  { background: rgba(46, 125, 79, 0.14); color: #225E3B; }
+.health-badge.orange { background: rgba(194, 123, 30, 0.16); color: #8A530D; }
+.health-badge.red    { background: rgba(166, 16, 32, 0.14); color: #8B0D1A; }
+.health-badge.grey   { background: rgba(120, 110, 110, 0.15); color: #544A4A; }
+
+/* Owner Panel Cards (clean ivory surface) */
+.owner-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(121, 11, 19, 0.14);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(44, 3, 8, 0.05);
+}
+
+.owner-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.owner-card-head h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #45060D;
+}
+
+/* Editable Field Row in Content Manager */
+.cms-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(121, 11, 19, 0.12);
+  background: #FFFBF5;
+}
+
+.cms-row.has-draft {
+  border-color: #C27B1E;
+  background: #FFF7EA;
+}
+
+.cms-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.cms-row-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #790B13;
+}
+
+.cms-row-value {
+  font-size: 14.5px;
+  color: #3A050B;
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.cms-diff-old {
+  background: rgba(166, 16, 32, 0.1);
+  color: #790B13;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: line-through;
+}
+
+.cms-diff-new {
+  background: rgba(46, 125, 79, 0.12);
+  color: #1F5736;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Owner Preview Device Frame (Testing Mode) */
+.test-device-frame {
+  margin: 0 auto;
+  border: 2px solid #790B13;
+  border-radius: 14px;
+  background: #FFF0DC;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+.test-device-frame.desktop { width: 100%; }
+.test-device-frame.tablet  { width: min(768px, 100%); }
+.test-device-frame.mobile  { width: min(390px, 100%); }
+
+/* Maintenance Mode Full-Screen Overlay (Students Only — Owner Retains Console) */
+.maintenance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 380;
+  background: linear-gradient(145deg, #2C0308 0%, #45060D 52%, #790B13 100%);
+  color: #FFF0DC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.maintenance-card {
+  max-width: 560px;
+  padding: 40px 32px;
+  border-radius: 20px;
+  background: rgba(44, 3, 8, 0.72);
+  border: 1px solid rgba(232, 213, 183, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Discreet Student Announcement Banner */
+.sw-announcement-strip {
+  background: #45060D;
+  color: #FFF0DC;
+  border-bottom: 1px solid rgba(232, 213, 183, 0.35);
+  padding: 9px 18px;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sw-announcement-strip.urgent {
+  background: #A61020;
+}
+
+/* Owner menu button in student sidebar/mobile */
+.owner-menu-btn {
+  display: none;
+}
+
+/* Mobile Owner Sidebar */
+@media (max-width: 1024px) {
+  .owner-sidebar {
+    transform: translateX(-100%);
+  }
+  .owner-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .owner-main {
+    margin-left: 0;
+  }
+  .owner-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 720px) {
+  .owner-topbar { padding: 10px 14px; }
+  .owner-content { padding: 16px 14px 40px; }
+  .owner-edit-banner { padding: 8px 14px; }
+  .cms-row { flex-direction: column; }
+}

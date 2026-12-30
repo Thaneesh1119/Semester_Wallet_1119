@@ -1,0 +1,24 @@
+{
+  "name": "Semester Wallet — Academic Intelligence",
+  "short_name": "Semester Wallet",
+  "description": "Your entire degree in one wallet. Notes, attendance, SGPA/CGPA, lab records, exam mode, and academic inheritance.",
+  "start_url": "./index.html#dashboard",
+  "display": "standalone",
+  "background_color": "#45060D",
+  "theme_color": "#790B13",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

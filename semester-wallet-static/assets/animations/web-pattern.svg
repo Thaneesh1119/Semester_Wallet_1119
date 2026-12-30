@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <g stroke="#FFF0DC" stroke-opacity="0.16" stroke-width="1.1">
+    <line x1="300" y1="300" x2="300" y2="0"/>
+    <line x1="300" y1="300" x2="512" y2="88"/>
+    <line x1="300" y1="300" x2="600" y2="300"/>
+    <line x1="300" y1="300" x2="512" y2="512"/>
+    <line x1="300" y1="300" x2="300" y2="600"/>
+    <line x1="300" y1="300" x2="88" y2="512"/>
+    <line x1="300" y1="300" x2="0" y2="300"/>
+    <line x1="300" y1="300" x2="88" y2="88"/>
+    <circle cx="300" cy="300" r="65" stroke-dasharray="4 2"/>
+    <circle cx="300" cy="300" r="130"/>
+    <circle cx="300" cy="300" r="200"/>
+    <circle cx="300" cy="300" r="275"/>
+  </g>
+</svg>

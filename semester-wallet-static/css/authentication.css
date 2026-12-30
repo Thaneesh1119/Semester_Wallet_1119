@@ -1,0 +1,263 @@
+/* ============================================================
+   SEMESTER WALLET 2.0 — AUTHENTICATION & ONBOARDING
+   Burgundy & Warm Ivory luxury forms with password visibility
+   ============================================================ */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  background: var(--burgundy-dark);
+}
+
+.auth-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 48px;
+  color: var(--ivory);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(166, 16, 32, 0.45), transparent 60%),
+    linear-gradient(150deg, #2C0308 0%, #45060D 52%, #790B13 100%);
+  overflow: hidden;
+  border-right: 1px solid var(--gold-line);
+}
+
+.auth-visual-web {
+  position: absolute;
+  bottom: -140px;
+  right: -140px;
+  width: 480px;
+  height: 480px;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.auth-quote {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+}
+
+.auth-quote h2 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.auth-quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--champagne);
+}
+
+.auth-note {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 240, 220, 0.08);
+  border: 1px solid var(--gold-line);
+  font-size: 13.5px;
+  color: rgba(255, 240, 220, 0.9);
+  max-width: 420px;
+}
+
+.auth-panel {
+  background: var(--ivory);
+  color: var(--burgundy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-card.onboarding-card {
+  max-width: 680px;
+}
+
+.auth-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--burgundy-dark);
+}
+
+.auth-card .auth-sub {
+  font-size: 14.5px;
+  color: #6B3338;
+  margin-top: 4px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Override form tokens inside ivory auth panel even in dark mode */
+.auth-panel .field label { color: #5B1920; }
+.auth-panel .input,
+.auth-panel .select {
+  background: #FFFBF5;
+  color: #3A050B;
+  border-color: rgba(121, 11, 19, 0.22);
+}
+.auth-panel .field-hint { color: #7C4B50; }
+.auth-panel .btn-outline {
+  color: var(--burgundy-dark);
+  border-color: rgba(121, 11, 19, 0.28);
+}
+.auth-panel .btn-outline:hover {
+  background: #F4E4CC;
+  border-color: var(--burgundy);
+}
+.auth-panel .btn-primary {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border-color: var(--burgundy);
+}
+.auth-panel .btn-primary:hover {
+  background: var(--crimson);
+}
+
+/* Password Field with Eye Toggle */
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap .input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B3338;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.password-toggle:hover {
+  background: rgba(121, 11, 19, 0.08);
+  color: var(--burgundy);
+}
+
+/* Password strength bar */
+.strength-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.strength-bars span {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(121, 11, 19, 0.14);
+  transition: background-color 0.22s ease;
+}
+
+.strength-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B3338;
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #4D191E;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--burgundy);
+  width: 16px;
+  height: 16px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #845458;
+}
+
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(121, 11, 19, 0.16);
+}
+
+.auth-link {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-link:hover {
+  color: var(--crimson);
+}
+
+.auth-footer-text {
+  text-align: center;
+  font-size: 14px;
+  color: #5E2E33;
+}
+
+.profile-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #F4E4CC;
+  border: 1px solid rgba(121, 11, 19, 0.2);
+  font-size: 13px;
+  color: #4D191E;
+}

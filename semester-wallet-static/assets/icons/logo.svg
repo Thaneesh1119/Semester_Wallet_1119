@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Semester Wallet Logo">
+  <rect x="4" y="12" width="56" height="42" rx="10" fill="#45060D" stroke="#E8D5B7" stroke-width="2.5"/>
+  <rect x="9" y="17" width="46" height="32" rx="7" stroke="#E8D5B7" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+  <path d="M12 18L22 8H44L52 18" fill="#FFF0DC" opacity="0.92"/>
+  <path d="M17 18L25 11H41L47 18" stroke="#790B13" stroke-width="1.5" opacity="0.4"/>
+  <rect x="38" y="27" width="22" height="14" rx="4" fill="#790B13" stroke="#E8D5B7" stroke-width="2"/>
+  <circle cx="45" cy="34" r="3" fill="#E8D5B7"/>
+  <path d="M16 30H31M16 36H26" stroke="#FFF0DC" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+</svg>

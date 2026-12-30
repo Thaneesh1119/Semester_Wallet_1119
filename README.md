@@ -1,5 +1,12 @@
 # SEMESTER WALLET – Academic Intelligence
 
+## Static dashboard (Semester Wallet 2.0)
+
+The [static app](./semester-wallet-static/) contains the dashboard tested on port 5500. Open that folder as the Live Server root and launch [index.html](./semester-wallet-static/index.html) to use it. See the [static setup guide](./semester-wallet-static/README.md) and [test report](./semester-wallet-static/TEST_REPORT.md). The static app has its own Supabase setup and migrations. Review those separately before applying them to an existing database.
+
+## Next.js app at the repository root
+
+
 > **Your Entire Degree. In One Wallet.**  
 > *Your semester ends. Your knowledge stays.*
 

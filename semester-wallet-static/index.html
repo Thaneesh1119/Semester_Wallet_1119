@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Semester Wallet — Your Entire Degree. In One Wallet. Academic intelligence, semester archives, attendance, SGPA/CGPA, exam mode, lab wallet, and personal document storage.">
+  <meta name="theme-color" content="#790B13">
+  <title>Semester Wallet — Your Entire Degree. In One Wallet.</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Progressive enhancement web fonts (graceful local fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Inline critical base fallback so raw unstyled HTML never flashes -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #45060D; color: #FFF0DC; font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; }
+    img, svg { max-width: 100%; }
+    svg.icon { width: 20px; height: 20px; }
+    .brand-mark { width: 34px; height: 34px; }
+    [hidden] { display: none !important; }
+  </style>
+
+  <!-- Core & Feature Stylesheets (Relative Paths for file:// Compatibility) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/wallet.css">
+  <link rel="stylesheet" href="css/authentication.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body class="app-booting">
+
+  <!-- Discreet Public Announcement Banner (Controlled by Owner Console) -->
+  <div id="publicAnnouncementStrip" class="sw-announcement-strip" hidden></div>
+
+  <!-- Maintenance Mode Screen (Students Only — Owner Retains Console) -->
+  <div id="maintenanceOverlay" class="maintenance-screen" hidden></div>
+
+  <!-- Offline / Network Status Banner (Shown dynamically when offline) -->
+  <div id="networkBanner" class="status-banner" hidden>
+    You are currently offline. Semester Wallet works locally using your browser storage.
+  </div>
+
+  <!-- Signature Web-Shooting Transition Overlay -->
+  <div id="webTransitionOverlay" class="web-transition-overlay" aria-hidden="true">
+    <div class="web-transition-backdrop"></div>
+    <svg id="webTransitionSvg" class="web-transition-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path class="web-strand" d="M 1360 760 Q 920 510 380 420" />
+      <path class="web-strand web-strand-secondary" d="M 1360 760 Q 960 440 310 310" />
+      <path class="web-strand web-strand-secondary" d="M 1360 760 Q 900 610 420 560" />
+      <path class="web-strand web-strand-secondary" d="M 1360 760 Q 1080 390 620 190" />
+    </svg>
+    <div id="webAnchorPulse" class="web-anchor-pulse" style="left: 26%; top: 47%;"></div>
+    <div id="webGloveSlot" class="web-glove-slot">
+      <!-- Automatically renders optional assets/images/glove-artwork.png if supplied, else abstract ivory silk emblem -->
+      <svg id="webAbstractEmitter" viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="46" stroke="#FFF0DC" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="60" cy="60" r="28" stroke="#E8D5B7" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M60 14V106M14 60H106M27 27L93 93M93 27L27 93" stroke="#FFF0DC" stroke-opacity="0.5" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="8" fill="#FFF0DC"/>
+      </svg>
+    </div>
+    <button type="button" id="webSkipBtn" class="web-skip-btn">Skip Animation</button>
+  </div>
+
+  <!-- Optional Web-Thread Cursor Trail Canvas -->
+  <canvas id="webCursorCanvas" class="web-cursor-canvas" hidden></canvas>
+
+  <!-- ============================================================
+       VIEW 1: CINEMATIC LANDING PAGE (#home, #features, #about, #contact)
+       ============================================================ -->
+  <div id="landingView" class="landing-shell">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="#home" class="brand-link" data-nav="home">
+          <img src="assets/icons/logo.svg" alt="Semester Wallet logo" class="brand-mark" width="34" height="34">
+          <span class="brand-name">
+            <strong>SEMESTER WALLET</strong>
+            <span>Academic Intelligence</span>
+          </span>
+        </a>
+
+        <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
+          <a href="#home" data-scroll="home">Home</a>
+          <a href="#features" data-scroll="features">Features</a>
+          <a href="#about" data-scroll="about">About</a>
+          <a href="#contact" data-scroll="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="installAppBtn" class="btn btn-outline-light btn-sm" hidden>Install App</button>
+          <button type="button" class="btn btn-outline-light btn-sm" data-nav="login">Sign In</button>
+          <button type="button" class="btn btn-ivory btn-sm" data-nav="register" data-web-transition="true">Get Started</button>
+          <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section (Fits cleanly inside first desktop viewport) -->
+    <section id="home" class="hero">
+      <img src="assets/animations/web-pattern.svg" alt="" class="hero-web-bg" width="680" height="680" aria-hidden="true">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L19.5 10l-4.2 3.7L16.6 19 12 16.2 7.4 19l1.3-5.3L4.5 10l5.3-1.8z"/></svg>
+            Academic Intelligence • 2.0
+          </div>
+          <h1 class="hero-title">
+            SEMESTER
+            <span>WALLET</span>
+          </h1>
+          <p class="hero-headline">Your Entire Degree.<br>In One Wallet.</p>
+          <p class="hero-tagline">Your semester ends. Your knowledge stays.</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-ivory btn-lg" id="heroOpenWalletBtn">
+              Open My Wallet <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn-outline-light btn-lg" data-scroll="features">
+              Explore Features
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>100% LOCAL</strong>
+              <span>Works Offline</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong>8 SEMESTERS</strong>
+              <span>Custom Lengths</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong>PRIVATE FIRST</strong>
+              <span>Browser Storage</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Burgundy Leather Wallet Showcase -->
+        <div class="hero-stage">
+          <div id="heroWalletScene" class="hero-wallet-scene" aria-label="Interactive Semester Wallet preview">
+            <div class="hero-glow"></div>
+            <div class="hero-card-stack">
+              <div class="floating-sem-card card-back">
+                <div class="card-top"><span>Archive</span><span>Year 01</span></div>
+                <div class="card-title">SEMESTER 02</div>
+                <div class="card-meta"><span>Notes</span><span>Lab Records</span><span>Papers</span></div>
+              </div>
+              <div class="floating-sem-card card-mid">
+                <div class="card-top"><span>Inherited</span><span>Year 02</span></div>
+                <div class="card-title">SEMESTER 04</div>
+                <div class="card-meta"><span>Syllabus</span><span>Viva Q&amp;A</span><span>SGPA</span></div>
+              </div>
+              <div class="floating-sem-card card-front">
+                <div class="card-top"><span>Active Card</span><span>Degree Wallet</span></div>
+                <div class="card-title">YOUR SEMESTER</div>
+                <div class="card-meta"><span>Attendance</span><span>Deadlines</span><span>Exams</span></div>
+              </div>
+            </div>
+
+            <div id="heroLeatherWallet" class="leather-wallet" role="button" tabindex="0" aria-label="Open interactive wallet preview">
+              <div class="wallet-hint">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                Click to fan semester cards
+              </div>
+              <div class="wallet-emboss">
+                <div class="emboss-label">Crafted for Scholars</div>
+                <div class="emboss-title">SEMESTER WALLET</div>
+              </div>
+              <div class="wallet-clasp" aria-hidden="true">
+                <div class="wallet-clasp-stud"></div>
+              </div>
+            </div>
+
+            <!-- Optional custom glove artwork slot (only rendered if assets/images/glove-artwork.png exists) -->
+            <img id="heroGloveArtwork" src="assets/images/glove-artwork.png" alt="" class="hero-glove-overlay" hidden>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="landing-section landing-section-ivory">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow eyebrow-dark">Everything Built Inside</span>
+          <h2 class="section-title">One Precision Academic Workspace</h2>
+          <p class="section-subtitle">Designed to open directly from your device with zero setup and no clutter.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 14h3"/></svg></div>
+            <h3>Interactive Semester Wallet</h3>
+            <p>Organize every semester as an individual tactile card with subjects, completion, attendance, resources, and SGPA.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+            <h3>Academic Library &amp; Papers</h3>
+            <p>Store notes, syllabi, textbooks, lab manuals, and question papers with IndexedDB local persistence, bookmarks, and topic analysis.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Attendance &amp; GPA Engine</h3>
+            <p>Calculate exact attendance recovery classes, safe margins, custom grading scales, SGPA, CGPA, and target planners.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6l1 4h4v13a1 1 0 01-1 1H5a1 1 0 01-1-1V7h4l1-4z"/><path d="M9 12h6M9 16h4"/></svg></div>
+            <h3>Digital Lab Wallet</h3>
+            <p>Track experiments from aim and circuit diagrams through observation tables, code, output, viva questions, and printable records.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <h3>Smart Exam &amp; Print Studio</h3>
+            <p>Build revision schedules, flashcards, practice quizzes, Pomodoro focus sessions, and custom A4 diagram/table print sheets.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <h3>Semester AI Architecture</h3>
+            <p>Connect your own secure Gemini backend endpoint later for study Q&amp;A, PDF summaries, voice mode, and evaluation—keys stay server-side.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Inheritance Flagship Section -->
+    <section id="about" class="landing-section landing-section-burgundy">
+      <div class="container inheritance-grid">
+        <div>
+          <span class="eyebrow">Flagship Feature</span>
+          <h2 class="section-title" style="margin-top:10px;">Academic Inheritance</h2>
+          <p class="section-subtitle" style="margin-top:12px;">Your semester ends. Your knowledge stays—ready to guide the next batch.</p>
+          <ul class="inheritance-list">
+            <li><span class="check-dot"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>Tag voluntary study notes, manuals, and solved papers by batch, university, and regulation.</span></li>
+            <li><span class="check-dot"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>Automatic outdated-syllabus warnings when regulations differ from your active semester.</span></li>
+            <li><span class="check-dot"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>Personal certificates and private documents remain strictly isolated from shared archives.</span></li>
+            <li><span class="check-dot"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>Track helpfulness ratings, verified badges, and fulfillment of student resource requests.</span></li>
+          </ul>
+          <div style="margin-top:26px;">
+            <button type="button" class="btn btn-ivory" data-nav="login" data-web-transition="true">Enter Your Wallet →</button>
+          </div>
+        </div>
+
+        <div class="inheritance-panel">
+          <div class="eyebrow" style="margin-bottom:14px;">Batch Continuity Flow</div>
+          <div class="timeline-batch">
+            <div class="batch-row">
+              <div><strong>Senior Batch</strong><p>Voluntarily archives verified notes, lab manuals &amp; viva guides.</p></div>
+              <span class="badge badge-champagne">Archive</span>
+            </div>
+            <div class="batch-row">
+              <div><strong>Regulation Check</strong><p>Matches subject codes and flags outdated syllabus topics.</p></div>
+              <span class="badge badge-ivory">Verify</span>
+            </div>
+            <div class="batch-row">
+              <div><strong>Incoming Batch</strong><p>Inherits clean, searchable semester knowledge from day one.</p></div>
+              <span class="badge badge-champagne">Inherit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="landing-section landing-section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-dark">Simple Workflow</span>
+          <h2 class="section-title">How Semester Wallet Works</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Create Your Profile</h3>
+            <p>Start immediately with an offline personal profile or sign in when cloud sync is configured.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Set Your Degree</h3>
+            <p>Add university, branch, regulation, admission year, and semester length to personalize every view.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Load Your Wallet</h3>
+            <p>Track subjects, attendance, assignments, lab experiments, grades, and documents inside IndexedDB.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Export &amp; Inherit</h3>
+            <p>Print clean A4 records, back up your entire wallet as JSON, or pass archived notes to future batches.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Benefits -->
+    <section class="landing-section landing-section-ivory">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow eyebrow-dark">Built For Real Semesters</span>
+          <h2 class="section-title">Why Students Keep It Open</h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="feature-icon" style="margin-bottom:0;flex-shrink:0;"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h3>Zero Lock-In, Zero Fake Data</h3><p>Starts clean with real empty states—every number reflects your actual records, with full JSON backup and restore.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="feature-icon" style="margin-bottom:0;flex-shrink:0;"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div><h3>Opens By Double-Clicking</h3><p>Pure HTML5, CSS3, SVG, Canvas, and Vanilla JavaScript. No npm install, no build pipeline, no mandatory localhost.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="feature-icon" style="margin-bottom:0;flex-shrink:0;"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <div><h3>Desktop To Pocket Ready</h3><p>Dedicated responsive layouts, collapsible sidebar, and mobile bottom navigation for quick class-time checks.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="feature-icon" style="margin-bottom:0;flex-shrink:0;"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></div>
+            <div><h3>Light Ivory &amp; Dark Burgundy</h3><p>Switch seamlessly between warm ivory daytime focus and deep burgundy evening cinema modes.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="landing-section landing-section-burgundy">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title">Clear Answers Before You Begin</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question">Does Semester Wallet work without internet or a server?<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-answer">Yes. Double-click index.html and everything runs locally using LocalStorage and IndexedDB. Note that browser storage under file:// is subject to browser privacy rules, so exporting a JSON backup periodically from Settings is strongly recommended.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">Are my passwords stored in plain text?<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-answer">No. Local accounts hash passwords with a random per-user salt (Web Crypto SHA-256 with a pure-JS SHA-256 fallback) before saving. Raw passwords are never persisted locally.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">Does the Semester AI Assistant work offline?<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-answer">No fabricated AI answers are generated offline. The assistant connects cleanly to your own remote Gemini-compatible backend endpoint when you configure one in Settings, keeping API keys safely on the server.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">Can I customize the colors, degree length, and layout?<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-answer">Yes. Every brand color lives in the :root variables at the top of style.css, programme length (4, 6, 8, or 10 semesters) can be changed in Settings, and all modules are clean, commented Vanilla JavaScript files.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="cta-band">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">Ready For Every Semester</span>
+        <h2 class="section-title" style="margin-top:8px;">Open Your Degree Wallet Today</h2>
+        <p>Start with a private offline profile in seconds. Export, back up, or connect optional cloud synchronization whenever you need cross-device access.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-lg" data-nav="register" data-web-transition="true">Create Local Profile →</button>
+          <button type="button" class="btn btn-outline btn-lg" data-nav="login">Sign In</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#home" class="brand-link" style="margin-bottom:12px;">
+              <img src="assets/icons/logo.svg" alt="Semester Wallet" class="brand-mark" width="34" height="34">
+              <span class="brand-name"><strong>SEMESTER WALLET</strong><span>Academic Intelligence</span></span>
+            </a>
+            <p>Your semester ends. Your knowledge stays. Built exclusively with HTML5, CSS3, SVG, Canvas, and Vanilla JavaScript.</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <a href="#home" data-scroll="home">Home</a>
+            <a href="#features" data-scroll="features">Features</a>
+            <a href="#about" data-scroll="about">Academic Inheritance</a>
+            <a href="#contact" data-scroll="contact">Get Started</a>
+          </div>
+          <div>
+            <h4>Workspace</h4>
+            <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+            <a href="#wallet" data-nav="wallet">My Wallet</a>
+            <a href="#library" data-nav="library">Academic Library</a>
+            <a href="#attendance" data-nav="attendance">Attendance</a>
+          </div>
+          <div>
+            <h4>Privacy &amp; Support</h4>
+            <p>Local-first browser storage. Optional cloud sync keeps keys strictly outside frontend files.</p>
+            <p>English-only interface.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Semester Wallet. Academic Intelligence.</span>
+          <span>Pure Static Web App — No Build Tools Required.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       VIEW 2: AUTHENTICATION (LOGIN, REGISTER, RECOVERY, ONBOARDING)
+       ============================================================ -->
+  <div id="authView" class="auth-shell" hidden>
+    <aside class="auth-visual">
+      <img src="assets/animations/web-pattern.svg" alt="" class="auth-visual-web" width="480" height="480" aria-hidden="true">
+      <a href="#home" class="brand-link" data-nav="home" style="position:relative;z-index:2;">
+        <img src="assets/icons/logo.svg" alt="Semester Wallet" class="brand-mark" width="34" height="34">
+        <span class="brand-name"><strong>SEMESTER WALLET</strong><span>Academic Intelligence</span></span>
+      </a>
+      <div class="auth-quote">
+        <h2>Your Entire Degree. In One Wallet.</h2>
+        <p>“Your semester ends. Your knowledge stays.”</p>
+      </div>
+      <div class="auth-note">
+        <strong>Privacy Notice:</strong> Local profiles save salted password hashes in your browser and never store raw passwords. Cloud authentication activates only when you configure an optional Supabase endpoint in Settings.
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <!-- Populated cleanly by js/authentication.js -->
+      <div id="authCardContainer" class="auth-card"></div>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       VIEW 3: STUDENT DASHBOARD & ALL ACADEMIC MODULES
+       ============================================================ -->
+  <div id="dashboardView" class="dashboard-layout" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Collapsible Burgundy Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="sidebar-brand-link" data-nav="dashboard">
+          <img src="assets/icons/logo.svg" alt="Semester Wallet" class="brand-mark" width="32" height="32">
+          <span class="brand-name"><strong>SEMESTER WALLET</strong><span>Academic Vault</span></span>
+        </a>
+        <button type="button" id="sidebarCollapseBtn" class="sidebar-collapse-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <button type="button" class="sidebar-item" data-nav="dashboard"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Dashboard</span></button>
+        <button type="button" class="sidebar-item" data-nav="wallet"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 14h3"/></svg><span class="nav-label">My Wallet</span></button>
+
+        <div class="nav-section-title">Academics</div>
+        <button type="button" class="sidebar-item" data-nav="library"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><span class="nav-label">Academic Library</span></button>
+        <button type="button" class="sidebar-item" data-nav="papers"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="nav-label">Question Papers</span></button>
+        <button type="button" class="sidebar-item" data-nav="lab"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4a1.5 1.5 0 001.3-2L14 9V3"/><path d="M7.5 14h9"/></svg><span class="nav-label">Lab Wallet</span></button>
+        <button type="button" class="sidebar-item" data-nav="exam"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="nav-label">Exam Mode</span></button>
+
+        <div class="nav-section-title">Tracking</div>
+        <button type="button" class="sidebar-item" data-nav="attendance"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nav-label">Attendance</span></button>
+        <button type="button" class="sidebar-item" data-nav="calculator"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg><span class="nav-label">SGPA and CGPA</span></button>
+        <button type="button" class="sidebar-item" data-nav="assignments"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="nav-label">Assignments</span><span id="sidebarAssignBadge" class="sidebar-badge" hidden>0</span></button>
+        <button type="button" class="sidebar-item" data-nav="calendar"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="nav-label">Calendar</span></button>
+        <button type="button" class="sidebar-item" data-nav="projects"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-label">Projects</span></button>
+
+        <div class="nav-section-title">Tools &amp; Vault</div>
+        <button type="button" class="sidebar-item" data-nav="documents"><svg class="icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><span class="nav-label">Personal Documents</span></button>
+        <button type="button" class="sidebar-item" data-nav="uploads"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="nav-label">My Uploads</span></button>
+        <button type="button" class="sidebar-item" data-nav="pdftools"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="nav-label">PDF Tools</span></button>
+        <button type="button" class="sidebar-item" data-nav="requests"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg><span class="nav-label">Resource Requests</span></button>
+        <button type="button" class="sidebar-item" data-nav="community"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-label">Feedback &amp; Roadmap</span></button>
+        <button type="button" class="sidebar-item" data-nav="ai"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L19.5 10l-4.2 3.7L16.6 19 12 16.2 7.4 19l1.3-5.3L4.5 10l5.3-1.8z"/></svg><span class="nav-label">Semester AI</span></button>
+        <button type="button" class="sidebar-item" data-nav="notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-label">Notifications</span><span id="sidebarNotifBadge" class="sidebar-badge" hidden>0</span></button>
+        <button type="button" class="sidebar-item" data-nav="settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
+        <button type="button" id="sidebarOwnerBtn" class="sidebar-item" data-nav="owner" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-label">Owner Console</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebarLogoutBtn" class="sidebar-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" id="mobileSidebarBtn" class="icon-btn topbar-menu-btn" aria-label="Open menu">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <h1 id="topbarPageTitle" class="topbar-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-search-wrap">
+          <svg class="icon icon-sm topbar-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="universalSearchInput" class="topbar-search" placeholder="Search notes, subjects, papers, labs..." autocomplete="off" aria-label="Universal search">
+          <div id="searchResultsDropdown" class="search-results-dropdown" hidden></div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="mobileSearchBtn" class="icon-btn mobile-search-btn" aria-label="Search" title="Search">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+          <span id="topbarDate" class="topbar-date"></span>
+          <button type="button" id="topbarDownloadAnchor" class="icon-btn" title="Downloads & Export" data-nav="settings" aria-label="Downloads and backup">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          </button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+            <svg id="themeIconSun" class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg id="themeIconMoon" class="icon icon-sm" viewBox="0 0 24 24" hidden><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-nav="notifications" aria-label="Notifications">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span id="topbarNotifDot" class="notif-dot" hidden>0</span>
+          </button>
+
+          <div class="profile-dropdown-wrap">
+            <button type="button" id="profileMenuBtn" class="profile-btn" aria-label="Open profile menu">
+              <span id="topbarAvatar" class="avatar-circle">S</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="profileDropdown" class="profile-dropdown" hidden>
+              <div class="dropdown-head">
+                <strong id="dropdownUserName">Student</strong>
+                <span id="dropdownUserMode">Offline Local Profile</span>
+              </div>
+              <button type="button" class="dropdown-item" data-nav="onboarding"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Edit Academic Profile</button>
+              <button type="button" class="dropdown-item" data-nav="documents"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>Personal Documents</button>
+              <button type="button" class="dropdown-item" data-nav="uploads"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>My Uploads</button>
+              <button type="button" class="dropdown-item" data-nav="settings"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>Settings &amp; Backup</button>
+              <button type="button" id="dropdownOwnerBtn" class="dropdown-item" data-nav="owner" hidden><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Owner Console</button>
+              <button type="button" class="dropdown-item" data-nav="home"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Landing Page</button>
+              <button type="button" class="dropdown-item" id="dropdownLogoutBtn" style="color:var(--crimson);"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Workspace Section Mount -->
+      <main id="dashboardContent" class="dashboard-content"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+      <button type="button" class="mobile-nav-btn" data-nav="dashboard"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</button>
+      <button type="button" class="mobile-nav-btn" data-nav="wallet"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Wallet</button>
+      <button type="button" class="mobile-nav-btn" data-nav="library" id="mobileUploadNavBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload</button>
+      <button type="button" class="mobile-nav-btn" data-nav="library"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Library</button>
+      <button type="button" class="mobile-nav-btn" data-nav="settings"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+    </nav>
+
+    <!-- Floating Semester AI Assistant -->
+    <button type="button" id="aiFab" class="ai-fab no-print" title="Open Semester AI Assistant" aria-label="Open Semester AI Assistant">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L19.5 10l-4.2 3.7L16.6 19 12 16.2 7.4 19l1.3-5.3L4.5 10l5.3-1.8z"/></svg>
+    </button>
+    <div id="aiDrawer" class="ai-drawer no-print" hidden></div>
+  </div>
+
+  <!-- ============================================================
+       VIEW 4: EXCLUSIVE OWNER CONSOLE (#owner)
+       Hidden from students; opens strictly in VIEW MODE.
+       ============================================================ -->
+  <div id="ownerView" hidden></div>
+
+  <!-- Reusable Modal Mount -->
+  <div id="modalRoot" hidden></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Bundled Local PDF, Rendering & OCR Libraries (Works Offline!) -->
+  <script defer src="vendor/pdf-lib.min.js"></script>
+  <script defer src="vendor/pdf.min.js"></script>
+  <script defer src="vendor/tesseract.min.js"></script>
+
+  <!-- Classic Deferred JavaScript Modules (Zero ES Imports — Works Under file://) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/supabase-config.js"></script>
+  <script defer src="js/supabase-client.js"></script>
+  <script defer src="js/supabase-sync.js"></script>
+  <script defer src="js/owner-core.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/authentication.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/wallet.js"></script>
+  <script defer src="js/attendance.js"></script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/library.js"></script>
+  <script defer src="js/student-features.js"></script>
+  <script defer src="js/assignments.js"></script>
+  <script defer src="js/pdf-tools.js"></script>
+  <script defer src="js/calendar.js"></script>
+  <script defer src="js/ai.js"></script>
+  <script defer src="js/owner-console.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>

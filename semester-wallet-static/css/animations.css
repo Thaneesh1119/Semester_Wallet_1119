@@ -1,0 +1,210 @@
+/* ============================================================
+   SEMESTER WALLET 2.0 — WEB-SHOOTING TRANSITIONS & ANIMATIONS
+   Signature ivory-white silk web transitions (600–900ms)
+   Respects prefers-reduced-motion and skip control.
+   ============================================================ */
+
+.web-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.web-transition-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.web-transition-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 50%, rgba(121, 11, 19, 0.45), rgba(44, 3, 8, 0.72));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.web-transition-overlay.active .web-transition-backdrop {
+  opacity: 1;
+}
+
+.web-transition-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.web-strand {
+  stroke: #FFF0DC;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(0 0 8px rgba(255, 240, 220, 0.65));
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+}
+
+.web-strand-secondary {
+  stroke: #E8D5B7;
+  stroke-width: 1.4;
+  opacity: 0.78;
+}
+
+.web-transition-overlay.shoot .web-strand {
+  animation: sw-web-shoot 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.web-anchor-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ivory);
+  box-shadow: 0 0 22px rgba(255, 240, 220, 0.85);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+.web-transition-overlay.shoot .web-anchor-pulse {
+  animation: sw-anchor-pop 0.55s ease-out 0.14s forwards;
+}
+
+.web-glove-slot {
+  position: absolute;
+  right: -20px;
+  bottom: 8%;
+  width: 190px;
+  max-width: 34vw;
+  pointer-events: none;
+  transform: translateX(120%) rotate(-12deg);
+  opacity: 0;
+}
+
+.web-transition-overlay.shoot .web-glove-slot {
+  animation: sw-glove-cast 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.web-skip-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 410;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(44, 3, 8, 0.85);
+  color: var(--ivory);
+  border: 1px solid rgba(232, 213, 183, 0.5);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* View pull-in elastic settle */
+.view-pull-in {
+  animation: sw-pull-in 0.62s cubic-bezier(0.18, 0.96, 0.32, 1.04) both;
+}
+
+@keyframes sw-web-shoot {
+  0% { stroke-dashoffset: 1600; opacity: 0.95; }
+  36% { stroke-dashoffset: 0; opacity: 1; }
+  66% { stroke-dashoffset: 0; opacity: 0.92; stroke-width: 3.4; }
+  100% { stroke-dashoffset: -1600; opacity: 0; stroke-width: 1.4; }
+}
+
+@keyframes sw-anchor-pop {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+  60% { transform: translate(-50%, -50%) scale(2.8); opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+
+@keyframes sw-glove-cast {
+  0% { transform: translateX(120%) rotate(-14deg); opacity: 0; }
+  28% { transform: translateX(0) rotate(-4deg); opacity: 1; }
+  65% { transform: translateX(-14px) rotate(-1deg); opacity: 1; }
+  100% { transform: translateX(120%) rotate(10deg); opacity: 0; }
+}
+
+@keyframes sw-pull-in {
+  0% { opacity: 0.25; transform: translateX(48px) scale(0.985); }
+  70% { opacity: 1; transform: translateX(-6px) scale(1.002); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes sw-toast-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sw-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes sw-web-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Web loading indicator */
+.web-loader {
+  width: 28px;
+  height: 28px;
+  animation: sw-web-spin 2.2s linear infinite;
+}
+
+/* Card web-grab pulse */
+.web-grabbed {
+  animation: sw-grab-pulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sw-grab-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 240, 220, 0.55); }
+  45% { transform: scale(1.025) translateY(-4px); box-shadow: 0 12px 28px rgba(121, 11, 19, 0.24), 0 0 0 6px rgba(232, 213, 183, 0.35); }
+  100% { transform: scale(1); }
+}
+
+/* Download web carry particle */
+.web-carry-flyer {
+  position: fixed;
+  z-index: 420;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--burgundy-dark);
+  border: 1.5px solid var(--burgundy);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.65s ease;
+}
+
+/* Optional cursor web-thread canvas */
+.web-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 350;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .web-transition-overlay, .web-cursor-canvas { display: none !important; }
+}
